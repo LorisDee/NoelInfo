@@ -24,32 +24,28 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       font-family: var(--font-serif);
-      line-height: 1.4;
+      line-height: 1.4; 
       background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZjJmM2Y1Ii8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkZWRlZGUiLz4KPC9zdmc+');
-      /* 【修改】去掉了顶部的 padding-top，因为导航栏删了 */
-      padding-top: 0;
-      /* 【关键】强制隐藏水平滚动条，解决右侧白边问题 */
-      overflow-x: hidden;
+      padding-top: 0; 
+      overflow-x: hidden; 
       width: 100%;
     }
 
-    /* --- 1. 左侧悬浮导航栏 (Fixed Sidebar) --- */
-    /* 【修改】改为 fixed 定位，固定在屏幕窗口左侧，不随页面滚动 */
+    /* --- 左侧悬浮导航栏 --- */
     .sidebar {
-      position: fixed;
-      left: 15px;
-      top: 50%; /* 垂直居中 */
+      position: fixed; 
+      left: 15px; 
+      top: 50%; 
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
       gap: 20px;
-      z-index: 2000; /* 保证在最上层 */
+      z-index: 2000; 
     }
 
     .side-btn {
       width: 45px;
       height: 45px;
-      /* 增加一点阴影让它在任何背景上都看清 */
       background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(5px);
       border: 1px solid rgba(255,255,255,0.8);
@@ -74,7 +70,7 @@
 
     .tooltip {
       position: absolute;
-      left: 60px; /* 提示框出现在图标右侧 */
+      left: 60px;
       background: rgba(0,0,0,0.7);
       color: #fff;
       padding: 5px 10px;
@@ -99,8 +95,7 @@
       box-shadow: 0 0 30px rgba(0,0,0,0.03);
       padding-bottom: 50px;
       position: relative;
-      /* 【关键】防止内部元素撑开导致溢出 */
-      overflow: hidden;
+      overflow: hidden; 
     }
 
     /* --- Header & Banner --- */
@@ -118,7 +113,7 @@
       width: 100%; height: 100%; object-fit: cover;
     }
 
-    /* --- 强力发光樱花特效 --- */
+    /* --- 樱花特效 --- */
     .sakura-container {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -131,7 +126,7 @@
       background-color: #fff;
       border-radius: 100% 0 100% 0;
       animation: fall linear infinite;
-      box-shadow:
+      box-shadow: 
         0 0 5px #fff,
         0 0 15px #ffc0cb,
         0 0 30px #ffb7b2,
@@ -172,10 +167,10 @@
     /* --- Info & Content --- */
     .user-info-text { text-align: center; margin-top: 15px; margin-bottom: 30px; }
     .user-name { font-size: 1.8rem; font-weight: bold; color: #333; letter-spacing: 2px; margin-bottom: 5px; line-height: 1.2; }
-    .user-tag {
-      font-size: 0.85rem; color: var(--text-light);
-      display: flex; justify-content: center; gap: 12px;
-      margin-top: 5px; font-family: var(--font-sans);
+    .user-tag { 
+      font-size: 0.85rem; color: var(--text-light); 
+      display: flex; justify-content: center; gap: 12px; 
+      margin-top: 5px; font-family: var(--font-sans); 
     }
 
     .section-box { text-align: center; margin-bottom: 40px; padding: 0 20px; position: relative; z-index: 5; }
@@ -184,33 +179,33 @@
     .section-subtitle { display: block; font-size: 0.6rem; color: #ddd; text-transform: uppercase; margin-top: -3px; letter-spacing: 1px; }
     .text-row { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--text-gray); }
 
-    /* --- Footer (Glowing Text) --- */
+    /* --- Footer --- */
     .bottom-quote { font-size: 0.9rem; color: #888; text-align: center; font-style: italic; padding-bottom: 15px; position: relative; z-index: 5; }
-
-    .english-decoration {
-      text-align: center; font-family: var(--font-sans);
-      font-size: 0.7rem;
-      color: #fff;
-      margin: 20px 0; letter-spacing: 1px; text-transform: uppercase;
-      padding: 0 20px; position: relative; z-index: 5;
-      text-shadow: 0 0 5px #fff, 0 0 10px rgba(255,255,255,0.8), 0 0 2px #000;
-      font-weight: bold;
+    
+    .english-decoration { 
+        text-align: center; font-family: var(--font-sans); 
+        font-size: 0.7rem; 
+        color: #fff; 
+        margin: 20px 0; letter-spacing: 1px; text-transform: uppercase; 
+        padding: 0 20px; position: relative; z-index: 5; 
+        text-shadow: 0 0 5px #fff, 0 0 10px rgba(255,255,255,0.8), 0 0 2px #000;
+        font-weight: bold;
     }
 
     .qr-area { text-align: center; margin-top: 15px; position: relative; z-index: 5; }
     .qr-frame { width: 140px; height: 140px; margin: 0 auto 10px; padding: 5px; border: 1px solid #eee; background: #fff; }
     .qr-img { width: 100%; height: 100%; object-fit: cover; }
     .footer-note { font-size: 0.8rem; color: var(--text-light); margin-bottom: 25px; }
-
-    .footer-bar {
-      text-align: center; font-size: 0.7rem;
-      color: #fff;
-      padding: 15px 0;
-      border-top: 1px dashed rgba(255,255,255,0.5);
-      font-family: var(--font-sans); letter-spacing: 2px; text-transform: uppercase;
-      margin-top: 25px; position: relative; z-index: 5;
-      text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 2px #000;
-      font-weight: bold;
+    
+    .footer-bar { 
+        text-align: center; font-size: 0.7rem; 
+        color: #fff;
+        padding: 15px 0; 
+        border-top: 1px dashed rgba(255,255,255,0.5); 
+        font-family: var(--font-sans); letter-spacing: 2px; text-transform: uppercase; 
+        margin-top: 25px; position: relative; z-index: 5; 
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 2px #000;
+        font-weight: bold;
     }
 
     /* --- 底部超高背景 --- */
@@ -225,7 +220,7 @@
     /* ========================================= */
     /* --- 弹窗与功能区 --- */
     /* ========================================= */
-
+    
     .modal-overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.5); z-index: 3000;
@@ -250,16 +245,16 @@
     .close-modal { margin-top: 10px; cursor: pointer; color: #888; font-size: 0.8rem; text-decoration: underline; }
 
     .music-controls button {
-      background: #333; color: #fff; border: none; padding: 5px 15px;
-      border-radius: 20px; cursor: pointer; font-size: 0.8rem;
+        background: #333; color: #fff; border: none; padding: 5px 15px;
+        border-radius: 20px; cursor: pointer; font-size: 0.8rem;
     }
 
     .email-toast {
-      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      background: #fff; padding: 15px 25px; border-radius: 8px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
-      font-family: var(--font-sans); font-weight: bold; color: #333;
-      z-index: 2500; display: none; opacity: 0; transition: 0.3s;
+        position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        background: #fff; padding: 15px 25px; border-radius: 8px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        font-family: var(--font-sans); font-weight: bold; color: #333;
+        z-index: 2500; display: none; opacity: 0; transition: 0.3s;
     }
     .email-toast.active { display: block; opacity: 1; }
 
@@ -267,310 +262,349 @@
     /* --- 相册时间轴 --- */
     /* ========================================= */
     .album-full-screen {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: #fff; z-index: 3500;
-      display: none; flex-direction: column;
-      overflow-y: auto;
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: #fff; z-index: 3500;
+        display: none; flex-direction: column;
+        overflow-y: auto;
     }
     .album-full-screen.active { display: flex; }
 
     .album-header {
-      position: sticky; top: 0; background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(10px); z-index: 10;
-      padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid #eee;
+        position: sticky; top: 0; background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(10px); z-index: 10;
+        padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+        border-bottom: 1px solid #eee;
     }
     .album-title { font-weight: bold; font-size: 1.1rem; letter-spacing: 2px; }
     .album-close { cursor: pointer; font-size: 1.5rem; color: #333; }
 
     .timeline-container {
-      max-width: 600px; margin: 0 auto; padding: 40px 20px;
-      position: relative; width: 100%;
+        max-width: 600px; margin: 0 auto; padding: 40px 20px;
+        position: relative; width: 100%;
     }
     .timeline-container::before {
-      content: ''; position: absolute; top: 0; bottom: 0; left: 20px;
-      width: 2px; background: #eee;
+        content: ''; position: absolute; top: 0; bottom: 0; left: 20px;
+        width: 2px; background: #eee;
     }
     @media (min-width: 600px) {
-      .timeline-container::before { left: 50%; transform: translateX(-50%); }
+        .timeline-container::before { left: 50%; transform: translateX(-50%); }
     }
 
     .photo-card {
-      margin-bottom: 40px; position: relative;
-      opacity: 0; transform: translateY(30px);
-      transition: all 0.8s ease;
+        margin-bottom: 40px; position: relative;
+        opacity: 0; transform: translateY(30px);
+        transition: all 0.8s ease;
     }
     .photo-card.show { opacity: 1; transform: translateY(0); }
 
     .photo-date {
-      font-family: var(--font-sans); font-size: 0.8rem; color: #999;
-      margin-bottom: 5px; padding-left: 35px;
+        font-family: var(--font-sans); font-size: 0.8rem; color: #999;
+        margin-bottom: 5px; padding-left: 35px;
     }
     .photo-img-box {
-      background: #fff; padding: 10px; border: 1px solid #eee;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-left: 35px;
-      border-radius: 4px;
+        background: #fff; padding: 10px; border: 1px solid #eee;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-left: 35px;
+        border-radius: 4px;
     }
     .photo-img { width: 100%; border-radius: 2px; display: block; }
     .photo-desc {
-      margin-top: 10px; font-size: 0.9rem; color: #555; line-height: 1.5;
+        margin-top: 10px; font-size: 0.9rem; color: #555; line-height: 1.5;
     }
 
     @media (min-width: 600px) {
-      .photo-date { padding-left: 0; text-align: center; margin-bottom: 15px; background: #fff; width: 100px; margin: 0 auto 15px; position: relative; z-index: 2; border: 1px solid #eee; border-radius: 20px; }
-      .photo-img-box { margin-left: 0; }
-      .photo-card:nth-child(odd) { padding-right: 50%; text-align: right; }
-      .photo-card:nth-child(even) { padding-left: 50%; text-align: left; }
-      .photo-card::after {
-        content: ''; position: absolute; top: 35px; left: 50%; width: 10px; height: 10px;
-        background: #333; border-radius: 50%; transform: translateX(-50%); border: 2px solid #fff;
-      }
+        .photo-date { padding-left: 0; text-align: center; margin-bottom: 15px; background: #fff; width: 100px; margin: 0 auto 15px; position: relative; z-index: 2; border: 1px solid #eee; border-radius: 20px; }
+        .photo-img-box { margin-left: 0; }
+        .photo-card:nth-child(odd) { padding-right: 50%; text-align: right; }
+        .photo-card:nth-child(even) { padding-left: 50%; text-align: left; }
+        .photo-card::after {
+            content: ''; position: absolute; top: 35px; left: 50%; width: 10px; height: 10px;
+            background: #333; border-radius: 50%; transform: translateX(-50%); border: 2px solid #fff;
+        }
     }
 
-    /* 手机端适配优化 */
     @media screen and (max-width: 600px) {
-      .profile-header-wrapper {
-        flex-direction: column;
-        align-items: center;
-        margin-top: -80px;
-      }
-      .stats-box {
-        margin-bottom: 0;
-        margin-top: 15px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      /* 手机端稍微调整侧边栏位置 */
-      .sidebar {
-        left: 10px;
-      }
+        .profile-header-wrapper {
+            flex-direction: column;
+            align-items: center;
+            margin-top: -80px;
+        }
+        .stats-box {
+            margin-bottom: 0;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .sidebar {
+            left: 10px;
+        }
     }
 
   </style>
 </head>
 <body>
 
-<audio id="bgm" src="bgm.mp3" loop></audio>
+  <!-- 
+    【关键修改】 
+    添加 autoplay 属性：尝试让浏览器自动播放
+  -->
+  <audio id="bgm" src="bgm.mp3" loop autoplay></audio>
 
-<!-- 左侧悬浮导航 (现在是 fixed 定位，悬浮在屏幕左侧) -->
-<div class="sidebar">
-  <div class="side-btn" onclick="toggleEmail()">
-    <i class="fa-regular fa-envelope"></i>
-    <span class="tooltip">邮箱</span>
+  <!-- 左侧悬浮导航 (fixed) -->
+  <div class="sidebar">
+    <div class="side-btn" onclick="toggleEmail()">
+      <i class="fa-regular fa-envelope"></i>
+      <span class="tooltip">邮箱</span>
+    </div>
+    <div class="side-btn" onclick="toggleSettings()">
+      <i class="fa-solid fa-gear"></i>
+      <span class="tooltip">设置</span>
+    </div>
+    <div class="side-btn" onclick="openAlbum()">
+      <i class="fa-regular fa-images"></i>
+      <span class="tooltip">相册</span>
+    </div>
   </div>
-  <div class="side-btn" onclick="toggleSettings()">
-    <i class="fa-solid fa-gear"></i>
-    <span class="tooltip">设置</span>
-  </div>
-  <div class="side-btn" onclick="openAlbum()">
-    <i class="fa-regular fa-images"></i>
-    <span class="tooltip">相册</span>
-  </div>
-</div>
 
-<!-- 邮箱弹出提示 -->
-<div class="email-toast" id="emailToast">leed58676@gmail.com</div>
+  <!-- 邮箱弹出提示 -->
+  <div class="email-toast" id="emailToast">leed58676@gmail.com</div>
 
-<!-- 设置弹窗 -->
-<div class="modal-overlay" id="settingsModal">
-  <div class="settings-modal">
-    <h3 style="margin-bottom:20px;">设置 / SETTINGS</h3>
-    <div class="setting-item">
-      <span class="setting-label">背景音乐 (BGM)</span>
-      <div class="music-controls">
-        <button id="playPauseBtn" onclick="toggleMusic()">播放 / Play</button>
+  <!-- 设置弹窗 -->
+  <div class="modal-overlay" id="settingsModal">
+      <div class="settings-modal">
+          <h3 style="margin-bottom:20px;">设置 / SETTINGS</h3>
+          
+          <div class="setting-item">
+              <span class="setting-label">背景音乐 (BGM)</span>
+              <div class="music-controls">
+                  <button id="playPauseBtn" onclick="toggleMusic()">暂停 / Pause</button>
+              </div>
+          </div>
+
+          <div class="setting-item">
+              <span class="setting-label">音量 (Volume)</span>
+              <input type="range" class="range-input" min="0" max="1" step="0.1" value="0.5" oninput="adjustVolume(this.value)">
+          </div>
+
+          <div class="setting-item">
+              <span class="setting-label">语言 (Language)</span>
+              <select class="lang-select">
+                  <option value="zh">简体中文</option>
+                  <option value="en">English</option>
+                  <option value="jp">日本語</option>
+              </select>
+          </div>
+
+          <div class="close-modal" onclick="toggleSettings()">[ 关闭 / CLOSE ]</div>
+      </div>
+  </div>
+
+  <!-- 相册全屏覆盖层 -->
+  <div class="album-full-screen" id="albumOverlay">
+      <div class="album-header">
+          <div class="album-title">TIME LINE</div>
+          <div class="album-close" onclick="closeAlbum()">×</div>
+      </div>
+      <div class="timeline-container" id="albumContent"></div>
+  </div>
+
+  <div class="container">
+    <!-- 顶部大图 + 发光樱花 -->
+    <div class="header-banner">
+      <div class="sakura-container" id="sakura-container"></div>
+      <img src="1.jpg" alt="Background" class="bg-img-source">
+    </div>
+
+    <!-- 头部信息 -->
+    <div class="profile-header-wrapper">
+      <div class="avatar-box">
+        <img src="2.jpg" alt="Avatar" class="avatar">
+      </div>
+      <div class="stats-box">
+          <div class="stats-row">
+              <div class="stat-item"><span class="stat-num">99+</span>Friends</div>
+              <div class="stat-item"><span class="stat-num">389+</span>Interaction</div>
+              <div class="stat-item"><span class="stat-num">199+</span>Fans</div>
+          </div>
+          <div class="action-buttons">
+              <div class="btn-icon">♡</div>
+              <div class="btn-icon">👍</div>
+              <div class="btn-icon">👎</div>
+              <div class="btn-icon">➦</div>
+          </div>
       </div>
     </div>
-    <div class="setting-item">
-      <span class="setting-label">音量 (Volume)</span>
-      <input type="range" class="range-input" min="0" max="1" step="0.1" value="0.5" oninput="adjustVolume(this.value)">
-    </div>
-    <div class="setting-item">
-      <span class="setting-label">语言 (Language)</span>
-      <select class="lang-select">
-        <option value="zh">简体中文</option>
-        <option value="en">English</option>
-        <option value="jp">日本語</option>
-      </select>
-    </div>
-    <div class="close-modal" onclick="toggleSettings()">[ 关闭 / CLOSE ]</div>
-  </div>
-</div>
 
-<!-- 相册全屏覆盖层 -->
-<div class="album-full-screen" id="albumOverlay">
-  <div class="album-header">
-    <div class="album-title">TIME LINE</div>
-    <div class="album-close" onclick="closeAlbum()">×</div>
-  </div>
-  <div class="timeline-container" id="albumContent"></div>
-</div>
-
-<div class="container">
-  <!-- 顶部大图 + 发光樱花 -->
-  <div class="header-banner">
-    <div class="sakura-container" id="sakura-container"></div>
-    <img src="1.jpg" alt="Background" class="bg-img-source">
-  </div>
-
-  <!-- 头部信息 -->
-  <div class="profile-header-wrapper">
-    <div class="avatar-box">
-      <img src="2.jpg" alt="Avatar" class="avatar">
+    <div class="user-info-text">
+        <div class="user-name">Noel</div>
+        <div class="user-tag">
+          <span>#INTJ</span><span>#双子座</span>
+        </div>
     </div>
-    <div class="stats-box">
-      <div class="stats-row">
-        <div class="stat-item"><span class="stat-num">99+</span>Friends</div>
-        <div class="stat-item"><span class="stat-num">389+</span>Interaction</div>
-        <div class="stat-item"><span class="stat-num">199+</span>Fans</div>
+
+    <!-- 文本内容 -->
+    <div class="section-box">
+      <div class="section-title">关于我<span class="section-subtitle">PERSONAL NOTICE</span></div>
+      <span class="text-row">年龄：24岁</span>
+      <span class="text-row">属性：双 / Bi</span>
+      <span class="text-row">常点：纯连 / 瓦罗兰特 / 光遇 / 其他随机端游</span>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">喜好<span class="section-subtitle">MY FAVORITE</span></div>
+      <span class="text-row">音色：青年音 / 少年音 / 少女音</span>
+      <span class="text-row">偏好阳光开朗的类型（尤其是女陪）</span>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">雷点<span class="section-subtitle">MY ANNOYING POINT</span></div>
+      <span class="text-row">脾气差 / 心态差</span>
+      <span class="text-row">背后说闲话</span>
+      <span class="text-row">随意评判任何群体</span>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">卷单须知<span class="section-subtitle">COMMISSION INFO</span></div>
+      <span class="text-row">总体来说脾气很好的老板，不小心搞错什么也没事</span>
+      <span class="text-row">纯连连着麦沉默也没事，没话找话反而会加重尴尬</span>
+    </div>
+
+    <div class="bottom-quote">“不用活在别人的眼睛里”</div>
+    
+    <!-- 白色发光英文 -->
+    <div class="english-decoration">“Memories like eternal rain promise me never say goodbye”</div>
+
+    <div class="qr-area">
+      <div class="qr-frame">
+        <img src="3.jpg" class="qr-img" alt="QR">
       </div>
-      <div class="action-buttons">
-        <div class="btn-icon">♡</div>
-        <div class="btn-icon">👍</div>
-        <div class="btn-icon">👎</div>
-        <div class="btn-icon">➦</div>
-      </div>
+      <div class="footer-note">“扫码添加 备注来意”</div>
     </div>
-  </div>
 
-  <div class="user-info-text">
-    <div class="user-name">Noel</div>
-    <div class="user-tag">
-      <span>#INTJ</span><span>#双子座</span>
+    <!-- 白色发光底部条 -->
+    <div class="footer-bar">+ Run the ends of the earth can't run away +</div>
+
+    <!-- 底部超高背景层 -->
+    <div class="bottom-bg-layer">
+      <img src="" alt="Footer Background" id="footer-bg-img">
     </div>
+
   </div>
 
-  <!-- 文本内容 -->
-  <div class="section-box">
-    <div class="section-title">关于我<span class="section-subtitle">PERSONAL NOTICE</span></div>
-    <span class="text-row">年龄：24岁</span>
-    <span class="text-row">属性：双 / Bi</span>
-    <span class="text-row">常点：纯连 / 瓦罗兰特 / 光遇 / 其他随机端游</span>
-  </div>
+  <script>
+    // 0. 相册配置
+    const ALBUM_CONFIG = [
+        { date: "2023.05.20", src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000", desc: "第一张纪念照片" },
+        { date: "2023.08.15", src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1000", desc: "夏日的山顶" },
+        { date: "2023.12.25", src: "https://images.unsplash.com/photo-1544085311-11a028465b03?q=80&w=1000", desc: "圣诞节快乐" },
+        { date: "2024.01.01", src: "https://images.unsplash.com/photo-1505673542670-a5e3ff5b14a3?q=80&w=1000", desc: "新年伊始" }
+    ];
 
-  <div class="section-box">
-    <div class="section-title">喜好<span class="section-subtitle">MY FAVORITE</span></div>
-    <span class="text-row">音色：青年音 / 少年音 / 少女音</span>
-    <span class="text-row">偏好阳光开朗的类型（尤其是女陪）</span>
-  </div>
-
-  <div class="section-box">
-    <div class="section-title">雷点<span class="section-subtitle">MY ANNOYING POINT</span></div>
-    <span class="text-row">脾气差 / 心态差</span>
-    <span class="text-row">背后说闲话</span>
-    <span class="text-row">随意评判任何群体</span>
-  </div>
-
-  <div class="section-box">
-    <div class="section-title">卷单须知<span class="section-subtitle">COMMISSION INFO</span></div>
-    <span class="text-row">总体来说脾气很好的老板，不小心搞错什么也没事</span>
-    <span class="text-row">纯连连着麦沉默也没事，没话找话反而会加重尴尬</span>
-  </div>
-
-  <div class="bottom-quote">“不用活在别人的眼睛里”</div>
-
-  <!-- 白色发光英文 -->
-  <div class="english-decoration">“Quiet is not empty”</div>
-
-  <div class="qr-area">
-    <div class="qr-frame">
-      <img src="3.jpg" class="qr-img" alt="QR">
-    </div>
-    <div class="footer-note">“扫码添加 备注来意”</div>
-  </div>
-
-  <!-- 白色发光底部条 -->
-  <div class="footer-bar">+ This is where I remain +</div>
-
-  <!-- 底部超高背景层 -->
-  <div class="bottom-bg-layer">
-    <img src="" alt="Footer Background" id="footer-bg-img">
-  </div>
-
-</div>
-
-<script>
-  // 0. 相册配置
-  const ALBUM_CONFIG = [
-    { date: "2023.05.20", src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1000", desc: "第一张纪念照片" },
-    { date: "2023.08.15", src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1000", desc: "夏日的山顶" },
-    { date: "2023.12.25", src: "https://images.unsplash.com/photo-1544085311-11a028465b03?q=80&w=1000", desc: "圣诞节快乐" },
-    { date: "2024.01.01", src: "https://images.unsplash.com/photo-1505673542670-a5e3ff5b14a3?q=80&w=1000", desc: "新年伊始" }
-  ];
-
-  // 1. 背景同步
-  const topImg = document.querySelector('.bg-img-source');
-  const bottomImg = document.getElementById('footer-bg-img');
-  if(topImg && bottomImg) {
-    bottomImg.src = topImg.src;
-  }
-
-  // 2. 强力发光樱花
-  const container = document.getElementById('sakura-container');
-  const petalCount = 30;
-
-  function createPetal() {
-    const petal = document.createElement('div');
-    petal.classList.add('petal');
-    const size = Math.random() * 15 + 10 + 'px';
-    petal.style.width = size;
-    petal.style.height = size;
-    petal.style.left = Math.random() * 100 + '%';
-    const duration = Math.random() * 5 + 6 + 's';
-    const delay = Math.random() * 5 + 's';
-    petal.style.animationDuration = duration;
-    petal.style.animationDelay = delay;
-    container.appendChild(petal);
-  }
-  for (let i = 0; i < petalCount; i++) { createPetal(); }
-
-  // 3. 功能逻辑
-  function toggleEmail() {
-    const toast = document.getElementById('emailToast');
-    toast.classList.add('active');
-    setTimeout(() => { toast.classList.remove('active'); }, 3000);
-  }
-
-  function toggleSettings() {
-    const modal = document.getElementById('settingsModal');
-    if (getComputedStyle(modal).display === 'none') {
-      modal.classList.add('active');
-    } else {
-      modal.classList.remove('active');
+    // 1. 背景同步
+    const topImg = document.querySelector('.bg-img-source');
+    const bottomImg = document.getElementById('footer-bg-img');
+    if(topImg && bottomImg) {
+        bottomImg.src = topImg.src;
     }
-  }
 
-  const audio = document.getElementById('bgm');
-  const playBtn = document.getElementById('playPauseBtn');
+    // 2. 强力发光樱花
+    const container = document.getElementById('sakura-container');
+    const petalCount = 30; 
 
-  function toggleMusic() {
-    if (audio.paused) {
-      audio.play();
-      playBtn.innerText = "暂停 / Pause";
-    } else {
-      audio.pause();
-      playBtn.innerText = "播放 / Play";
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const size = Math.random() * 15 + 10 + 'px'; 
+        petal.style.width = size;
+        petal.style.height = size;
+        petal.style.left = Math.random() * 100 + '%';
+        const duration = Math.random() * 5 + 6 + 's';
+        const delay = Math.random() * 5 + 's';
+        petal.style.animationDuration = duration;
+        petal.style.animationDelay = delay;
+        container.appendChild(petal);
     }
-  }
+    for (let i = 0; i < petalCount; i++) { createPetal(); }
 
-  function adjustVolume(val) { audio.volume = val; }
+    // 3. 侧边栏功能
+    function toggleEmail() {
+        const toast = document.getElementById('emailToast');
+        toast.classList.add('active');
+        setTimeout(() => { toast.classList.remove('active'); }, 3000);
+    }
 
-  function openAlbum() {
-    const overlay = document.getElementById('albumOverlay');
-    const content = document.getElementById('albumContent');
-    overlay.classList.add('active');
-    if(content.innerHTML.trim() === "") { renderTimeline(); }
-    animateTimeline();
-  }
+    function toggleSettings() {
+        const modal = document.getElementById('settingsModal');
+        if (getComputedStyle(modal).display === 'none') {
+            modal.classList.add('active');
+        } else {
+            modal.classList.remove('active');
+        }
+    }
 
-  function closeAlbum() { document.getElementById('albumOverlay').classList.remove('active'); }
+    // ============================================
+    // 【修改点】 自动播放逻辑
+    // ============================================
+    const audio = document.getElementById('bgm');
+    const playBtn = document.getElementById('playPauseBtn');
 
-  function renderTimeline() {
-    const content = document.getElementById('albumContent');
-    let html = '';
-    ALBUM_CONFIG.forEach(item => {
-      html += `
+    // 尝试在页面加载时直接播放
+    window.onload = function() {
+        const playPromise = audio.play();
+
+        if (playPromise !== undefined) {
+            playPromise.then(_ => {
+                // 成功自动播放
+                console.log("Auto-play started");
+                playBtn.innerText = "暂停 / Pause";
+            })
+            .catch(error => {
+                // 自动播放被拦截 (浏览器策略)
+                console.log("Auto-play prevented. Waiting for interaction.");
+                playBtn.innerText = "播放 / Play"; // 更新按钮状态为“播放”
+                
+                // 添加一次性点击事件，只要用户点击页面任何地方，就开始播放
+                const startMusic = () => {
+                    audio.play();
+                    playBtn.innerText = "暂停 / Pause";
+                    // 移除监听，防止重复触发
+                    document.removeEventListener('click', startMusic);
+                    document.removeEventListener('touchstart', startMusic);
+                };
+                
+                document.addEventListener('click', startMusic);
+                document.addEventListener('touchstart', startMusic);
+            });
+        }
+    };
+
+    function toggleMusic() {
+        if (audio.paused) {
+            audio.play();
+            playBtn.innerText = "暂停 / Pause";
+        } else {
+            audio.pause();
+            playBtn.innerText = "播放 / Play";
+        }
+    }
+
+    function adjustVolume(val) { audio.volume = val; }
+
+    function openAlbum() {
+        const overlay = document.getElementById('albumOverlay');
+        const content = document.getElementById('albumContent');
+        overlay.classList.add('active');
+        if(content.innerHTML.trim() === "") { renderTimeline(); }
+        animateTimeline();
+    }
+
+    function closeAlbum() { document.getElementById('albumOverlay').classList.remove('active'); }
+
+    function renderTimeline() {
+        const content = document.getElementById('albumContent');
+        let html = '';
+        ALBUM_CONFIG.forEach(item => {
+            html += `
                 <div class="photo-card">
                     <div class="photo-date">${item.date}</div>
                     <div class="photo-img-box">
@@ -579,20 +613,20 @@
                     </div>
                 </div>
             `;
-    });
-    content.innerHTML = html;
-  }
+        });
+        content.innerHTML = html;
+    }
 
-  function animateTimeline() {
-    const cards = document.querySelectorAll('.photo-card');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('show'); }
-      });
-    }, { threshold: 0.1 });
-    cards.forEach(card => observer.observe(card));
-  }
-</script>
+    function animateTimeline() {
+        const cards = document.querySelectorAll('.photo-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('show'); }
+            });
+        }, { threshold: 0.1 });
+        cards.forEach(card => observer.observe(card));
+    }
+  </script>
 
 </body>
 </html>
