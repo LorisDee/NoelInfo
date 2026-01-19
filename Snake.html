@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAURRREL | SYSTEM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #39ff14; /* 核心荧光绿 */
+      --neon-glow: rgba(57, 255, 20, 0.4);
+      --dark-base: #020202;
+      --panel-bg: rgba(15, 15, 20, 0.7);
+      --border: rgba(57, 255, 20, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--dark-base);
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* --- 1. 底层：动态蛇群 Canvas --- */
+    #snake-pit {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0; /* 最底层 */
+    }
+
+    /* --- 2. 中层：色块与蛇鳞纹理罩层 --- */
+    .overlay-layer {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 1; /* 盖在 Canvas 上 */
+      pointer-events: none; /* 允许点击穿透 */
+
+      /* 关键布局：斜切色块 */
+      background: linear-gradient(
+        110deg,
+        #050505 0%,
+        #050505 45%, /* 左侧深色不透 */
+        rgba(10, 10, 10, 0.2) 45.5%, /* 右侧透明，露出下方的蛇 */
+        rgba(10, 10, 10, 0.8) 100%
+      );
+    }
+
+    /* 蛇鳞纹理 - 叠加在半透明区域 */
+    .overlay-layer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      /* 纯代码生成的六边形蛇鳞网格 */
+      background-image:
+        linear-gradient(30deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        linear-gradient(150deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        linear-gradient(30deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        linear-gradient(150deg, #111 12%, transparent 12.5%, transparent 87%, #111 87.5%, #111),
+        linear-gradient(60deg, #777 25%, transparent 25.5%, transparent 75%, #777 75%, #777),
+        linear-gradient(60deg, #777 25%, transparent 25.5%, transparent 75%, #777 75%, #777);
+      background-size: 30px 52px;
+      background-position: 0 0, 0 0, 15px 26px, 15px 26px, 0 0, 15px 26px;
+      opacity: 0.05; /* 极淡的纹理 */
+      mix-blend-mode: overlay;
+    }
+
+    /* --- 3. 顶层：内容区域 --- */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* 头部卡片 */
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      padding: 20px;
+      backdrop-filter: blur(10px); /* 毛玻璃效果 */
+      /* 复杂的切角造型 */
+      clip-path: polygon(
+        20px 0, 100% 0,
+        100% calc(100% - 20px),
+        calc(100% - 20px) 100%,
+        0 100%, 0 20px
+      );
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 2px solid var(--neon);
+    }
+
+    /* 围绕头像的动态蛇环 */
+    .snake-spinner {
+      position: absolute;
+      top: -5px; left: -5px; right: -5px; bottom: -5px;
+      border: 2px dashed var(--neon);
+      border-radius: 50%;
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .info h1 {
+      font-size: 1.5rem;
+      color: var(--neon);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .info p {
+      font-size: 0.8rem;
+      color: #ccc;
+      margin-top: 5px;
+    }
+
+    /* 链接按钮 */
+    .link-btn {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: rgba(10, 10, 10, 0.8);
+      border: 1px solid #333;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      overflow: hidden;
+      /* 左侧亮条 */
+      border-left: 3px solid transparent;
+    }
+
+    /* 毒液填充动画 */
+    .link-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 0; height: 100%;
+      background: var(--neon);
+      z-index: -1;
+      transition: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      transform: skewX(-15deg) translateX(-10px);
+      opacity: 0.8;
+    }
+
+    .link-btn:hover {
+      border-left: 3px solid var(--neon);
+      transform: translateX(5px);
+      color: #000;
+      text-shadow: none;
+      box-shadow: 0 5px 15px var(--neon-glow);
+    }
+
+    .link-btn:hover::before {
+      width: 120%; /* 填满 */
+    }
+
+    .link-index {
+      font-size: 2rem;
+      font-weight: bold;
+      color: rgba(255,255,255,0.05);
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .link-btn:hover .link-index {
+      color: rgba(0,0,0,0.1);
+      transform: translateY(-50%) scale(1.2);
+    }
+
+    .btn-text { z-index: 2; font-weight: bold; letter-spacing: 1px; }
+
+    /* 游戏区域 */
+    .section-box {
+      background: rgba(0,0,0,0.6);
+      border-top: 2px solid var(--neon);
+      padding: 20px;
+      position: relative;
+    }
+
+    .section-label {
+      position: absolute;
+      top: -12px; right: 10px;
+      background: var(--neon);
+      color: #000;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      font-weight: bold;
+    }
+
+    .game-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      background: #151515;
+      padding: 6px 12px;
+      border: 1px solid #333;
+      color: #aaa;
+      cursor: default;
+      transition: 0.3s;
+    }
+
+    .tag:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      box-shadow: 0 0 10px var(--neon-glow);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #555;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- 1. 动态画布 (蛇) -->
+<canvas id="snake-pit"></canvas>
+
+<!-- 2. 视觉覆盖层 (色块与纹理) -->
+<div class="overlay-layer"></div>
+
+<!-- 3. 主内容 -->
+<div class="main-container">
+
+  <!-- 个人资料 -->
+  <div class="profile-card">
+    <div class="avatar-wrap">
+      <div class="snake-spinner"></div>
+      <img src="" alt="Avatar" class="avatar" id="avatar-img">
+    </div>
+    <div class="info">
+      <h1>NAURRREL</h1>
+      <p>INTJ // SYSTEM_OVERRIDE</p>
+      <p style="color:var(--neon); font-size:0.7rem; margin-top:2px;">Target: 2001 // HZ</p>
+    </div>
+  </div>
+
+  <!-- 链接列表 -->
+  <div id="links-list" style="display:flex; flex-direction:column; gap:15px;">
+    <!-- JS 生成 -->
+  </div>
+
+  <!-- 游戏 -->
+  <div class="section-box">
+    <div class="section-label">GAMES_DB</div>
+    <div class="game-tags" id="games-list">
+      <!-- JS 生成 -->
+    </div>
+  </div>
+
+  <!-- 兴趣 -->
+  <div class="link-btn" style="justify-content: center; text-align: center;">
+    <a href="https://xhslink.com/m/6qKODqHrj8M" target="_blank" style="text-decoration:none; color:inherit; width:100%; height:100%; display:block; z-index:2;">
+      NIJISANJI EN [ACCESS]
+    </a>
+  </div>
+
+  <footer>
+    STATUS: VENOM_LOADED <br>
+    DESIGNED FOR NAURRREL
+  </footer>
+</div>
+
+<script>
+  /*
+  ================================================================
+  【 配置中心 】
+  ================================================================
+  */
+  const CONFIG = {
+    avatar: "https://ui-avatars.com/api/?name=N&background=000&color=39ff14&size=200",
+    links: [
+      { name: "Lofter (Art)", url: "https://lightmas.lofter.com" },
+      { name: "X / Twitter", url: "https://x.com/Naurrrel" },
+      { name: "Instagram", url: "https://www.instagram.com/naurrrrrel?igsh=MTdqZDU5bW1pOG5yag==" },
+      { name: "Bilibili", url: "https://space.bilibili.com/23022614" },
+      { name: "TikTok", url: "https://v.douyin.com/uNJV_Rp9mro/" },
+      { name: "Red Note", url: "https://xhslink.com/m/6qKODqHrj8M" }
+    ],
+    games: [
+      "Valorant", "HollowKnight", "Silksong",
+      "StardewValley", "Minecraft", "Edith Finch",
+      "Detroit", "Splatoon", "Animal Crossing", "Zelda"
+    ]
+  };
+
+  /* ================================================================ */
+  /* 内容渲染逻辑 */
+  /* ================================================================ */
+  document.getElementById('avatar-img').src = CONFIG.avatar;
+
+  const linksContainer = document.getElementById('links-list');
+  CONFIG.links.forEach((link, idx) => {
+    const a = document.createElement('a');
+    a.href = link.url;
+    a.className = 'link-btn';
+    a.target = '_blank';
+    a.innerHTML = `
+                <span class="btn-text">${link.name}</span>
+                <span class="link-index">0${idx + 1}</span>
+            `;
+    linksContainer.appendChild(a);
+  });
+
+  const gamesContainer = document.getElementById('games-list');
+  CONFIG.games.forEach(game => {
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.innerText = game;
+    gamesContainer.appendChild(tag);
+  });
+
+  /* ================================================================ */
+  /* 核心特效：高亮 Canvas 蛇群动画 */
+  /* ================================================================ */
+  const canvas = document.getElementById('snake-pit');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  let snakes = [];
+
+  // 蛇的参数
+  const SNAKE_COUNT = 6; // 蛇的数量
+  const SNAKE_SPEED = 2; // 游动速度
+
+  class Snake {
+    constructor() {
+      this.reset();
+    }
+
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.angle = Math.random() * Math.PI * 2;
+      // 蛇身轨迹
+      this.trail = [];
+      this.maxLength = 50 + Math.random() * 50; // 蛇身长度
+      this.width = 2 + Math.random() * 3; // 蛇身粗细
+      // 颜色变体：有的是纯绿，有的是偏白，增加层次
+      this.color = Math.random() > 0.5 ? '#39ff14' : '#8cff78';
+      // 转向频率
+      this.turnFactor = (Math.random() - 0.5) * 0.1;
+    }
+
+    update() {
+      // 模拟蛇的蜿蜒运动 (正弦波 + 随机转向)
+      this.angle += (Math.random() - 0.5) * 0.2;
+      this.x += Math.cos(this.angle) * SNAKE_SPEED;
+      this.y += Math.sin(this.angle) * SNAKE_SPEED;
+
+      // 边界循环（穿墙）
+      if (this.x < -100) this.x = width + 100;
+      if (this.x > width + 100) this.x = -100;
+      if (this.y < -100) this.y = height + 100;
+      if (this.y > height + 100) this.y = -100;
+
+      // 记录轨迹
+      this.trail.push({ x: this.x, y: this.y });
+      if (this.trail.length > this.maxLength) {
+        this.trail.shift();
+      }
+    }
+
+    draw() {
+      if (this.trail.length < 2) return;
+
+      // 1. 绘制发光效果
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = this.color;
+
+      ctx.beginPath();
+      ctx.moveTo(this.trail[0].x, this.trail[0].y);
+
+      // 使用二次贝塞尔曲线让蛇身更平滑
+      for (let i = 1; i < this.trail.length - 1; i++) {
+        const xc = (this.trail[i].x + this.trail[i+1].x) / 2;
+        const yc = (this.trail[i].y + this.trail[i+1].y) / 2;
+        ctx.quadraticCurveTo(this.trail[i].x, this.trail[i].y, xc, yc);
+      }
+
+      // 渐变色：头部亮，尾部消失
+      const gradient = ctx.createLinearGradient(
+        this.trail[0].x, this.trail[0].y,
+        this.trail[this.trail.length-1].x, this.trail[this.trail.length-1].y
+      );
+      gradient.addColorStop(0, "rgba(57, 255, 20, 0)"); // 尾部透明
+      gradient.addColorStop(1, this.color); // 头部实色
+
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = this.width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // 绘制头部（亮点）
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.width, 0, Math.PI*2);
+      ctx.fill();
+
+      // 重置阴影以免影响性能
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  function init() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    snakes = Array.from({ length: SNAKE_COUNT }, () => new Snake());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    snakes.forEach(snake => {
+      snake.update();
+      snake.draw();
+    });
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+  animate();
+
+</script>
+</body>
+</html>
