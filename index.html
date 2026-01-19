@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Noel | Profile</title>
-  <!-- 引入图标库 -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <style>
     /* --- 基础设置 --- */
@@ -27,32 +26,68 @@
       font-family: var(--font-serif);
       line-height: 1.4;
       background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZjJmM2Y1Ii8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkZWRlZGUiLz4KPC9zdmc+');
-      padding-top: 50px;
+      /* 【修改】去掉了顶部的 padding-top，因为导航栏删了 */
+      padding-top: 0;
+      /* 【关键】强制隐藏水平滚动条，解决右侧白边问题 */
       overflow-x: hidden;
+      width: 100%;
     }
 
-    /* --- 1. 顶部白色半透明状态栏 --- */
-    .top-navbar {
+    /* --- 1. 左侧悬浮导航栏 (Fixed Sidebar) --- */
+    /* 【修改】改为 fixed 定位，固定在屏幕窗口左侧，不随页面滚动 */
+    .sidebar {
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 50px;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
+      left: 15px;
+      top: 50%; /* 垂直居中 */
+      transform: translateY(-50%);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 20px;
-      border-bottom: 1px solid var(--border-color);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 2000; /* 保证在最上层 */
     }
 
-    .nav-left, .nav-right { display: flex; gap: 20px; }
-    .nav-link {
-      text-decoration: none; color: #888; text-transform: uppercase;
-      letter-spacing: 1px; transition: 0.3s; cursor: pointer;
+    .side-btn {
+      width: 45px;
+      height: 45px;
+      /* 增加一点阴影让它在任何背景上都看清 */
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      color: #555;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
     }
-    .nav-link:hover, .nav-link.active { color: #000; font-weight: bold; }
+
+    .side-btn:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .tooltip {
+      position: absolute;
+      left: 60px; /* 提示框出现在图标右侧 */
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+    .side-btn:hover .tooltip { opacity: 1; left: 55px; }
+
 
     /* --- 主容器 --- */
     .container {
@@ -63,60 +98,10 @@
       min-height: 100vh;
       box-shadow: 0 0 30px rgba(0,0,0,0.03);
       padding-bottom: 50px;
-      position: relative; /* 关键：让侧边栏相对于此定位 */
-    }
-
-    /* --- 2. 侧边竖向导航栏 (移动到容器内) --- */
-    .sidebar {
-      position: absolute; /* 修改为绝对定位 */
-      left: 15px; /* 紧贴容器左侧 */
-      top: 370px; /* 位于大图下方 */
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      z-index: 20; /* 保证在文字之上 */
-    }
-
-    .side-btn {
-      width: 40px;
-      height: 40px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #eee;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      color: #666;
-      transition: all 0.3s ease;
-      font-size: 1rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       position: relative;
+      /* 【关键】防止内部元素撑开导致溢出 */
+      overflow: hidden;
     }
-
-    .side-btn:hover {
-      background: #333;
-      color: #fff;
-      transform: scale(1.1);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }
-
-    .tooltip {
-      position: absolute;
-      left: 50px;
-      background: rgba(0,0,0,0.8);
-      color: #fff;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-size: 0.7rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.3s;
-      white-space: nowrap;
-      font-family: var(--font-sans);
-    }
-    .side-btn:hover .tooltip { opacity: 1; left: 45px; }
-
 
     /* --- Header & Banner --- */
     .header-banner {
@@ -187,8 +172,6 @@
     /* --- Info & Content --- */
     .user-info-text { text-align: center; margin-top: 15px; margin-bottom: 30px; }
     .user-name { font-size: 1.8rem; font-weight: bold; color: #333; letter-spacing: 2px; margin-bottom: 5px; line-height: 1.2; }
-
-    /* 删除了“感觉至上” */
     .user-tag {
       font-size: 0.85rem; color: var(--text-light);
       display: flex; justify-content: center; gap: 12px;
@@ -201,17 +184,15 @@
     .section-subtitle { display: block; font-size: 0.6rem; color: #ddd; text-transform: uppercase; margin-top: -3px; letter-spacing: 1px; }
     .text-row { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--text-gray); }
 
-    /* --- Footer (Updated Text Style) --- */
+    /* --- Footer (Glowing Text) --- */
     .bottom-quote { font-size: 0.9rem; color: #888; text-align: center; font-style: italic; padding-bottom: 15px; position: relative; z-index: 5; }
 
-    /* 白色发光英文装饰 */
     .english-decoration {
       text-align: center; font-family: var(--font-sans);
       font-size: 0.7rem;
-      color: #fff; /* 纯白文字 */
+      color: #fff;
       margin: 20px 0; letter-spacing: 1px; text-transform: uppercase;
       padding: 0 20px; position: relative; z-index: 5;
-      /* 发光效果：白色光晕 + 黑色衬底保证在白色背景可见 */
       text-shadow: 0 0 5px #fff, 0 0 10px rgba(255,255,255,0.8), 0 0 2px #000;
       font-weight: bold;
     }
@@ -221,12 +202,11 @@
     .qr-img { width: 100%; height: 100%; object-fit: cover; }
     .footer-note { font-size: 0.8rem; color: var(--text-light); margin-bottom: 25px; }
 
-    /* 底部白色发光横条 */
     .footer-bar {
       text-align: center; font-size: 0.7rem;
-      color: #fff; /* 纯白文字 */
+      color: #fff;
       padding: 15px 0;
-      border-top: 1px dashed rgba(255,255,255,0.5); /* 半透明白虚线 */
+      border-top: 1px dashed rgba(255,255,255,0.5);
       font-family: var(--font-sans); letter-spacing: 2px; text-transform: uppercase;
       margin-top: 25px; position: relative; z-index: 5;
       text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 2px #000;
@@ -347,11 +327,47 @@
       }
     }
 
+    /* 手机端适配优化 */
+    @media screen and (max-width: 600px) {
+      .profile-header-wrapper {
+        flex-direction: column;
+        align-items: center;
+        margin-top: -80px;
+      }
+      .stats-box {
+        margin-bottom: 0;
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      /* 手机端稍微调整侧边栏位置 */
+      .sidebar {
+        left: 10px;
+      }
+    }
+
   </style>
 </head>
 <body>
 
 <audio id="bgm" src="bgm.mp3" loop></audio>
+
+<!-- 左侧悬浮导航 (现在是 fixed 定位，悬浮在屏幕左侧) -->
+<div class="sidebar">
+  <div class="side-btn" onclick="toggleEmail()">
+    <i class="fa-regular fa-envelope"></i>
+    <span class="tooltip">邮箱</span>
+  </div>
+  <div class="side-btn" onclick="toggleSettings()">
+    <i class="fa-solid fa-gear"></i>
+    <span class="tooltip">设置</span>
+  </div>
+  <div class="side-btn" onclick="openAlbum()">
+    <i class="fa-regular fa-images"></i>
+    <span class="tooltip">相册</span>
+  </div>
+</div>
 
 <!-- 邮箱弹出提示 -->
 <div class="email-toast" id="emailToast">leed58676@gmail.com</div>
@@ -360,19 +376,16 @@
 <div class="modal-overlay" id="settingsModal">
   <div class="settings-modal">
     <h3 style="margin-bottom:20px;">设置 / SETTINGS</h3>
-
     <div class="setting-item">
       <span class="setting-label">背景音乐 (BGM)</span>
       <div class="music-controls">
         <button id="playPauseBtn" onclick="toggleMusic()">播放 / Play</button>
       </div>
     </div>
-
     <div class="setting-item">
       <span class="setting-label">音量 (Volume)</span>
       <input type="range" class="range-input" min="0" max="1" step="0.1" value="0.5" oninput="adjustVolume(this.value)">
     </div>
-
     <div class="setting-item">
       <span class="setting-label">语言 (Language)</span>
       <select class="lang-select">
@@ -381,7 +394,6 @@
         <option value="jp">日本語</option>
       </select>
     </div>
-
     <div class="close-modal" onclick="toggleSettings()">[ 关闭 / CLOSE ]</div>
   </div>
 </div>
@@ -395,36 +407,7 @@
   <div class="timeline-container" id="albumContent"></div>
 </div>
 
-<!-- 顶部导航 -->
-<nav class="top-navbar">
-  <div class="nav-left"><span style="font-weight:bold;">NOEL.SYSTEM</span></div>
-  <div class="nav-right">
-    <a href="#" class="nav-link">SNAKE_VER</a>
-    <a href="#" class="nav-link active">PROFILE_VER</a>
-  </div>
-</nav>
-
 <div class="container">
-
-  <!-- 1. 左侧竖向导航栏 (现在位于 container 内部) -->
-  <div class="sidebar">
-    <!-- 邮箱 -->
-    <div class="side-btn" onclick="toggleEmail()">
-      <i class="fa-regular fa-envelope"></i>
-      <span class="tooltip">邮箱</span>
-    </div>
-    <!-- 设置 -->
-    <div class="side-btn" onclick="toggleSettings()">
-      <i class="fa-solid fa-gear"></i>
-      <span class="tooltip">设置</span>
-    </div>
-    <!-- 相册 -->
-    <div class="side-btn" onclick="openAlbum()">
-      <i class="fa-regular fa-images"></i>
-      <span class="tooltip">相册</span>
-    </div>
-  </div>
-
   <!-- 顶部大图 + 发光樱花 -->
   <div class="header-banner">
     <div class="sakura-container" id="sakura-container"></div>
@@ -488,7 +471,7 @@
   <div class="bottom-quote">“不用活在别人的眼睛里”</div>
 
   <!-- 白色发光英文 -->
-  <div class="english-decoration">“Memories like eternal rain promise me never say goodbye”</div>
+  <div class="english-decoration">“Quiet is not empty”</div>
 
   <div class="qr-area">
     <div class="qr-frame">
@@ -498,7 +481,7 @@
   </div>
 
   <!-- 白色发光底部条 -->
-  <div class="footer-bar">+ Run the ends of the earth can't run away +</div>
+  <div class="footer-bar">+ This is where I remain +</div>
 
   <!-- 底部超高背景层 -->
   <div class="bottom-bg-layer">
@@ -542,7 +525,7 @@
   }
   for (let i = 0; i < petalCount; i++) { createPetal(); }
 
-  // 3. 侧边栏功能
+  // 3. 功能逻辑
   function toggleEmail() {
     const toast = document.getElementById('emailToast');
     toast.classList.add('active');
